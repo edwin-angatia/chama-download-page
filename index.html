@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kwazera Welfare | Download App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #1a472a 0%, #2d6a4f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            padding: 40px 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-area {
+            margin-bottom: 20px;
+        }
+
+        .logo-placeholder {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #1a472a 0%, #2d6a4f 100%);
+            border-radius: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 10px 20px -5px rgba(26, 71, 42, 0.4);
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .logo-sub {
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        .slogan {
+            font-size: 14px;
+            color: #2d6a4f;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .slogan-swahili {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a472a;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a472a;
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2d6a4f;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .info-row {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 12px 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        .info-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: #1a472a;
+            font-weight: 600;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #1a472a 0%, #2d6a4f 100%);
+            color: white;
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 600;
+            margin: 15px 0 25px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 10px 25px -5px rgba(26, 71, 42, 0.5);
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -10px rgba(26, 71, 42, 0.6);
+        }
+
+        .download-btn:active {
+            transform: translateY(0);
+        }
+
+        .file-size {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 25px;
+        }
+
+        .install-steps {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .install-steps h3 {
+            font-size: 16px;
+            color: #1a472a;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .step-number {
+            width: 24px;
+            height: 24px;
+            background: #e8f5e9;
+            color: #2d6a4f;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .warning {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 12px 15px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #e65100;
+            margin-top: 20px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 11px;
+            color: #aaa;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 22px;
+            }
+            .download-btn {
+                font-size: 18px;
+                padding: 15px 30px;
+            }
+            .slogan-swahili {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="logo-area">
+            <div class="logo-placeholder">
+                <div class="logo-text">KW</div>
+                <div class="logo-sub">WELFARE</div>
+            </div>
+            <div class="slogan">PAMOJA</div>
+            <div class="slogan-swahili">TUSHIRIKIANE</div>
+        </div>
+        
+        <h1>KWAZERA WELFARE SOCIETY</h1>
+        <div class="badge">✓ Android App</div>
+        
+        <p class="description">
+            Manage your welfare contributions, track savings, and stay connected with fellow members.
+        </p>
+        
+        <div class="info-row">
+            <span class="info-label">Version</span>
+            <span class="info-value">v1.0.0</span>
+        </div>
+        
+        <!-- ✅ FIXED: Using your actual DuckDNS domain -->
+        <a href="http://chama-api.duckdns.org/download/app.apk" class="download-btn" id="downloadBtn">
+            ⬇️ Download App
+        </a>
+        
+        <div class="file-size">
+            ~25 MB • Secure Download
+        </div>
+        
+        <div class="install-steps">
+            <h3>📖 Jinsi ya Kusakinisha (How to Install)</h3>
+            <div class="step">
+                <div class="step-number">1</div>
+                <div>Bonyeza Download App hapo juu</div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>Fungua faili kutoka kwenye arifa</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>Bonyeza <strong>"Settings"</strong> → Washa <strong>"Allow from this source"</strong></div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div>Rudi na bonyeza <strong>"Install"</strong></div>
+            </div>
+        </div>
+        
+        <div class="warning">
+            ⚠️ Kama usakinishaji umezuiwa, nenda <strong>Settings > Security</strong> na uwasha <strong>"Unknown Sources"</strong>
+        </div>
+        
+        <div class="footer">
+            © Kwazera Welfare Society • Android 7.0+
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('downloadBtn').addEventListener('click', function(e) {
+            console.log('Download started from: ' + this.href);
+        });
+    </script>
+</body>
+</html>
