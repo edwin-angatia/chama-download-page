@@ -134,6 +134,38 @@
             font-weight: 600;
         }
 
+        /* Counter Styling */
+        .counter-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .counter-label {
+            font-size: 12px;
+            color: #2d6a4f;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .counter-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: #1a472a;
+            line-height: 1;
+            margin-top: 5px;
+        }
+
+        /* Loading state */
+        .counter-loading {
+            font-size: 20px;
+            color: #2d6a4f;
+        }
+
+        /* Download Button */
         .download-btn {
             background: linear-gradient(135deg, #1a472a 0%, #2d6a4f 100%);
             color: white;
@@ -146,7 +178,7 @@
             gap: 12px;
             font-size: 20px;
             font-weight: 600;
-            margin: 15px 0 25px;
+            margin: 15px 0 15px;
             transition: transform 0.2s, box-shadow 0.2s;
             box-shadow: 0 10px 25px -5px rgba(26, 71, 42, 0.5);
             width: 100%;
@@ -161,6 +193,32 @@
 
         .download-btn:active {
             transform: translateY(0);
+        }
+
+        /* WhatsApp Share Button */
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 15px -5px rgba(37, 211, 102, 0.4);
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(37, 211, 102, 0.5);
         }
 
         .file-size {
@@ -238,6 +296,9 @@
             .slogan-swahili {
                 font-size: 16px;
             }
+            .counter-number {
+                font-size: 28px;
+            }
         }
     </style>
 </head>
@@ -263,11 +324,24 @@
             <span class="info-label">Version</span>
             <span class="info-value">v1.0.0</span>
         </div>
+
+        <!-- Global Download Counter Display -->
+        <div class="counter-box">
+            <div class="counter-label">📥 Total Downloads (Global)</div>
+            <div class="counter-number" id="downloadCount">
+                <span class="counter-loading">Loading...</span>
+            </div>
+        </div>
         
-        <!-- ✅ CORRECT DOWNLOAD LINK - Your GitHub Release URL -->
+        <!-- Download Button -->
         <a href="https://github.com/edwin-angatia/chama-download-page/releases/download/v1.0.0/app-release.apk" class="download-btn" id="downloadBtn">
             ⬇️ Download App
         </a>
+
+        <!-- WhatsApp Share Button -->
+        <button class="whatsapp-btn" id="whatsappShareBtn">
+            📱 Share on WhatsApp
+        </button>
         
         <div class="file-size">
             ~25 MB • Secure Download
@@ -303,9 +377,88 @@
     </div>
 
     <script>
-        document.getElementById('downloadBtn').addEventListener('click', function(e) {
-            console.log('Download started from: ' + this.href);
+        // ============================================
+        // GLOBAL DOWNLOAD COUNTER - YOUR ACTIVE SCRIPT
+        // ============================================
+        
+        // ✅ Your Google Script URL (already configured)
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzXr4M-Nx9Rz02ZqOh3z6lR6iYsWQfSrsZkxaLMhauD_vQZUW8ATxcEfD87wDWeeRE8/exec';
+        
+        const downloadCountEl = document.getElementById('downloadCount');
+        const downloadBtn = document.getElementById('downloadBtn');
+        
+        // Function to fetch current count from Google Sheets
+        async function fetchDownloadCount() {
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL);
+                const data = await response.json();
+                downloadCountEl.textContent = data.count;
+                return data.count;
+            } catch (error) {
+                console.error('Error fetching count:', error);
+                downloadCountEl.textContent = '?';
+                return null;
+            }
+        }
+        
+        // Function to increment counter (POST request)
+        async function incrementDownloadCount() {
+            try {
+                // Use fetch with POST method
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors'
+                });
+                
+                // Wait a moment then fetch the updated count
+                setTimeout(async () => {
+                    await fetchDownloadCount();
+                }, 500);
+                
+                return true;
+            } catch (error) {
+                console.error('Error incrementing count:', error);
+                return false;
+            }
+        }
+        
+        // Load the current count when page loads
+        fetchDownloadCount();
+        
+        // When download button is clicked
+        downloadBtn.addEventListener('click', async function(e) {
+            // Increment the global counter
+            await incrementDownloadCount();
+            
+            // Log for debugging
+            console.log('✅ Download clicked - global counter updated');
+            
+            // The actual download happens automatically because it's an <a> tag
         });
+        
+        // ============================================
+        // WHATSAPP SHARE BUTTON
+        // ============================================
+        
+        const whatsappBtn = document.getElementById('whatsappShareBtn');
+        
+        // Pre-filled message to share
+        const shareMessage = encodeURIComponent(
+            "📱 *Kwazera Welfare App* 📱\n\n" +
+            "Download the official Kwazera Welfare app to manage your contributions, track savings, and stay connected!\n\n" +
+            "👉 Download here: https://edwin-angatia.github.io/chama-download-page/\n\n" +
+            "Pamoja Tushirikiane! 🤝"
+        );
+        
+        // WhatsApp Web URL (works on desktop & mobile)
+        const whatsappUrl = `https://wa.me/?text=${shareMessage}`;
+        
+        whatsappBtn.addEventListener('click', function() {
+            window.open(whatsappUrl, '_blank');
+        });
+        
+        // Optional: Refresh counter every 10 seconds (so multiple users see updates)
+        setInterval(fetchDownloadCount, 10000);
     </script>
 </body>
 </html>
